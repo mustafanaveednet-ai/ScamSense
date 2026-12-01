@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ScamShield — AI Scam Protection</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🛡️ Scam<span>Shield</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#scanner">Scanner</a>
+            <a href="#library">Scam Library</a>
+            <a href="#reports">Reports</a>
+            <a href="#simulator">Simulator</a>
+            <a href="#about">About</a>
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section id="home" class="hero">
+
+        <div class="hero-text">
+
+            <div class="badge">
+                🛡️ AI-Powered Cybersecurity
+            </div>
+
+            <h1>
+                Don't Trust It.
+                <span>Scan It.</span>
+            </h1>
+
+            <p>
+                ScamShield uses artificial intelligence and community
+                intelligence to help people identify suspicious messages,
+                scams and fraud before they cause harm.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#scanner" class="primary-btn">
+                    Scan a Message
+                </a>
+
+                <a href="#reports" class="secondary-btn">
+                    Report a Scam
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="shield">
+            🛡️
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SCANNER
+    ========================== -->
+
+    <section id="scanner" class="scanner-section">
+
+        <div class="section-title">
+
+            <p>AI SECURITY SCANNER</p>
+
+            <h2>
+                Check Before You Trust
+            </h2>
+
+            <span>
+                Paste a suspicious SMS, WhatsApp message or email
+                and let ScamShield analyze it.
+            </span>
+
+        </div>
+
+
+        <div class="scanner-card">
+
+            <label for="message">
+                Suspicious Message
+            </label>
+
+            <textarea
+                id="message"
+                placeholder="Example: Your bank account has been suspended. Verify immediately..."
+            ></textarea>
+
+
+            <button
+                onclick="scanMessage()"
+                class="scan-btn"
+            >
+                🤖 Analyze Message
+            </button>
+
+
+            <!-- RESULT -->
+
+            <div id="result" class="result hidden">
+
+                <div id="riskIcon" class="risk-icon">
+                    ⚠️
+                </div>
+
+                <h3 id="riskTitle">
+                    Analysis Result
+                </h3>
+
+
+                <div class="risk-bar">
+
+                    <div id="riskFill"></div>
+
+                </div>
+
+
+                <p id="riskScore"></p>
+
+
+                <div id="reasons"></div>
+
+
+                <div class="recommendation">
+
+                    <strong>
+                        💡 What should you do?
+                    </strong>
+
+                    <p id="advice"></p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FEATURES
+    ========================== -->
+
+    <section class="features">
+
+        <div class="section-title">
+
+            <p>ONE PLATFORM</p>
+
+            <h2>
+                More Than A Scam Detector
+            </h2>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <div>🤖</div>
+
+                <h3>
+                    AI Detection
+                </h3>
+
+                <p>
+                    Analyze suspicious messages using AI-powered
+                    scam detection.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div>🇵🇰</div>
+
+                <h3>
+                    Pakistan Scam Library
+                </h3>
+
+                <p>
+                    Learn about common scam patterns affecting
+                    people in Pakistan.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div>🚨</div>
+
+                <h3>
+                    Community Reports
+                </h3>
+
+                <p>
+                    Share scam experiences and help identify
+                    emerging fraud patterns.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div>📊</div>
+
+                <h3>
+                    Scam Intelligence
+                </h3>
+
+                <p>
+                    Turn community reports into useful
+                    cybersecurity information.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SCAM LIBRARY
+    ========================== -->
+
+    <section id="library" class="library">
+
+        <div class="section-title">
+
+            <p>PAKISTAN SCAM LIBRARY</p>
+
+            <h2>
+                Know The Scam Before It Happens
+            </h2>
+
+            <span>
+                Learn the common warning signs used by scammers.
+            </span>
+
+        </div>
+
+
+        <div class="library-grid">
+
+
+            <div class="scam-card">
+
+                <div class="scam-icon">
+                    💳
+                </div>
+
+                <h3>
+                    Payment Scams
+                </h3>
+
+                <p>
+                    Messages asking you to send money,
+                    fees or payments urgently.
+                </p>
+
+                <strong>
+                    Red flags:
+                </strong>
+
+                <ul>
+                    <li>Urgent payment requests</li>
+                    <li>Unknown payment accounts</li>
+                    <li>Promises of rewards</li>
+                </ul>
+
+            </div>
+
+
+            <div class="scam-card">
+
+                <div class="scam-icon">
+                    📦
+                </div>
+
+                <h3>
+                    Courier Scams
+                </h3>
+
+                <p>
+                    Fake delivery messages asking users
+                    to pay or click a link.
+                </p>
+
+                <strong>
+                    Red flags:
+                </strong>
+
+                <ul>
+                    <li>Unexpected parcel</li>
+                    <li>Fake delivery links</li>
+                    <li>Small "delivery fees"</li>
+                </ul>
+
+            </div>
+
+
+            <div class="scam-card">
+
+                <div class="scam-icon">
+                    💼
+                </div>
+
+                <h3>
+                    Job Scams
+                </h3>
+
+                <p>
+                    Fake jobs promising easy money while
+                    requesting fees or personal information.
+                </p>
+
+                <strong>
+                    Red flags:
+                </strong>
+
+                <ul>
+                    <li>Pay before getting a job</li>
+                    <li>Unrealistic salaries</li>
+                    <li>Requests for sensitive data</li>
+                </ul>
+
+            </div>
+
+
+            <div class="scam-card">
+
+                <div class="scam-icon">
+                    🔐
+                </div>
+
+                <h3>
+                    OTP & Account Scams
+                </h3>
+
+                <p>
+                    Attackers pretend to be banks or services
+                    and request verification codes.
+                </p>
+
+                <strong>
+                    Red flags:
+                </strong>
+
+                <ul>
+                    <li>OTP requests</li>
+                    <li>Account suspension threats</li>
+                    <li>Fake verification pages</li>
+                </ul>
+
+            </div>
+
+
+            <div class="scam-card">
+
+                <div class="scam-icon">
+                    🎁
+                </div>
+
+                <h3>
+                    Prize Scams
+                </h3>
+
+                <p>
+                    Fake prizes or rewards designed to make
+                    victims pay a fee or reveal information.
+                </p>
+
+                <strong>
+                    Red flags:
+                </strong>
+
+                <ul>
+                    <li>You never entered a contest</li>
+                    <li>Prize requires payment</li>
+                    <li>Requests for personal information</li>
+                </ul>
+
+            </div>
+
+
+            <div class="scam-card">
+
+                <div class="scam-icon">
+                    📱
+                </div>
+
+                <h3>
+                    Social Media Scams
+                </h3>
+
+                <p>
+                    Fake accounts, hacked accounts and
+                    impersonation attempts.
+                </p>
+
+                <strong>
+                    Red flags:
+                </strong>
+
+                <ul>
+                    <li>Unknown profiles</li>
+                    <li>Urgent money requests</li>
+                    <li>Suspicious links</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         COMMUNITY REPORTS
+    ========================== -->
+
+    <section id="reports" class="reports">
+
+        <div class="section-title">
+
+            <p>COMMUNITY INTELLIGENCE</p>
+
+            <h2>
+                Report A Scam
+            </h2>
+
+            <span>
+                Your report can help others recognize similar scams.
+            </span>
+
+        </div>
+
+
+        <div class="reports-container">
+
+
+            <!-- REPORT FORM -->
+
+            <div class="report-card">
+
+                <h3>
+                    🚨 Submit Scam Report
+                </h3>
+
+                <p class="form-info">
+                    Do not include passwords, OTPs, PINs or other
+                    confidential information.
+                </p>
+
+
+                <label>
+                    Scam Category
+                </label>
+
+                <select id="reportCategory">
+
+                    <option value="">
+                        Select category
+                    </option>
+
+                    <option>
+                        Payment Scam
+                    </option>
+
+                    <option>
+                        Courier Scam
+                    </option>
+
+                    <option>
+                        Job Scam
+                    </option>
+
+                    <option>
+                        OTP / Account Scam
+                    </option>
+
+                    <option>
+                        Prize Scam
+                    </option>
+
+                    <option>
+                        Social Media Scam
+                    </option>
+
+                    <option>
+                        Other
+                    </option>
+
+                </select>
+
+
+                <label>
+                    What happened?
+                </label>
+
+                <textarea
+                    id="reportDescription"
+                    class="report-textarea"
+                    placeholder="Example: I received a message claiming to be from a delivery company..."
+                ></textarea>
+
+
+                <label>
+                    Amount Lost
+                    <span class="optional">
+                        (optional)
+                    </span>
+                </label>
+
+                <input
+                    id="reportAmount"
+                    type="text"
+                    placeholder="Example: Rs. 5,000"
+                >
+
+
+                <button
+                    onclick="submitReport()"
+                    class="scan-btn"
+                >
+                    🚨 Submit Report
+                </button>
+
+
+                <p id="reportMessage"></p>
+
+            </div>
+
+
+            <!-- COMMUNITY REPORTS -->
+
+            <div class="community-card">
+
+                <div class="community-header">
+
+                    <div>
+
+                        <h3>
+                            📊 Community Reports
+                        </h3>
+
+                        <p>
+                            Recently reported scams
+                        </p>
+
+                    </div>
+
+                    <button
+                        onclick="loadReports()"
+                        class="refresh-btn"
+                    >
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+
+                <div id="reportsList">
+
+                    <div class="reason">
+                        Loading community reports...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SIMULATOR
+    ========================== -->
+
+    <section id="simulator" class="simulator">
+
+        <div class="section-title">
+
+            <p>
+                SCAM SIMULATOR
+            </p>
+
+            <h2>
+                Can You Spot The Scam?
+            </h2>
+
+            <span>
+                Test your cybersecurity skills.
+            </span>
+
+        </div>
+
+
+        <div class="quiz-card">
+
+            <div class="fake-message">
+
+                <div class="message-header">
+                    💬 Unknown Number
+                </div>
+
+                <p>
+                    Your parcel could not be delivered.
+                    Please confirm your address using this link.
+                </p>
+
+                <p class="fake-link">
+                    http://example-suspicious-link.com
+                </p>
+
+            </div>
+
+
+            <h3>
+                Is this message safe?
+            </h3>
+
+
+            <div class="quiz-buttons">
+
+                <button onclick="quizAnswer(false)">
+                    ✅ Safe
+                </button>
+
+                <button onclick="quizAnswer(true)">
+                    🚨 Scam
+                </button>
+
+            </div>
+
+
+            <p id="quizResult"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ABOUT
+    ========================== -->
+
+    <section id="about" class="about">
+
+        <div>
+
+            <p>
+                OUR MISSION
+            </p>
+
+            <h2>
+                Building a safer digital Pakistan.
+            </h2>
+
+            <p>
+                ScamShield combines AI analysis with community
+                reporting to help people recognize digital scams,
+                understand their warning signs and make safer
+                decisions online.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <div class="logo">
+            🛡️ Scam<span>Shield</span>
+        </div>
+
+        <p>
+            AI-powered protection against digital scams.
+        </p>
+
+        <small>
+            © 2026 ScamShield
+        </small>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
