@@ -2,7 +2,6 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const Groq = require("groq-sdk");
-const fs = require("fs");
 const path = require("path");
 
 dotenv.config();
@@ -15,15 +14,14 @@ const groq = new Groq({
 
 app.use(express.json());
 
-// Serve website files from the main project folder
+// Serve homepage from the root folder
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
 });
 
-app.use(express.static(__dirname, {
-    index: false,
-    dotfiles: "deny"
-}));
+// Serve CSS, JavaScript and other assets from public
+app.use(express.static(path.join(__dirname, "public")));
+
 
 /* =========================
    AI SCAM ANALYZER
@@ -109,12 +107,13 @@ Rules:
     }
 });
 
+
 /* =========================
    COMMUNITY REPORTS
 ========================= */
 
-// Temporary storage for reports.
-// Vercel serverless storage is not persistent.
+// Temporary storage.
+// Reports may disappear when Vercel restarts the function.
 
 let reports = [];
 
@@ -170,6 +169,7 @@ app.post("/api/reports", (req, res) => {
     }
 });
 
+
 // Report statistics
 app.get("/api/reports/stats", (req, res) => {
     try {
@@ -221,11 +221,13 @@ app.get("/api/reports/stats", (req, res) => {
     }
 });
 
+
 /* =========================
    EXPORT FOR VERCEL
 ========================= */
 
 module.exports = app;
+
 
 // Local development
 if (require.main === module) {
